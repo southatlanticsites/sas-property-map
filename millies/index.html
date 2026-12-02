@@ -28,7 +28,7 @@ button.chip[aria-pressed="false"]{opacity:.45}
 button.chip:hover{border-color:var(--gold)}
 button.chip:focus-visible,.item:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-.d-short{background:var(--short)}.d-mike{background:var(--mike)}.d-se{background:var(--mike)}.dot.d-star{width:13px;height:13px;border-radius:0;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}.d-cade{background:var(--cade)}.d-cam{background:var(--cam)}.bkh{margin:18px 20px 2px;font:700 12px/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#C9A249);display:flex;align-items:center;gap:8px}.bkh .dot{width:10px;height:10px;border-radius:50%}.d-second{background:var(--second)}.d-out{background:transparent;border:2px solid var(--out)}.d-store{background:var(--store)}.d-box{background:var(--box);border-radius:2px;box-shadow:0 0 0 1.5px #fff}.d-groc{background:#4FA3FF}.d-big{background:#C7CCD4;border-radius:2px}.d-ctr{background:#B784F5;transform:rotate(45deg);border-radius:1px}
+.d-short{background:var(--short)}.d-mike{background:var(--mike)}.d-se{background:var(--mike)}.dot.d-star{width:18px;height:18px;border-radius:0;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}.d-cade{background:var(--cade)}.d-cam{background:var(--cam)}.bkh{margin:18px 20px 2px;font:700 12px/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#C9A249);display:flex;align-items:center;gap:8px}.bkh .dot{width:10px;height:10px;border-radius:50%}.d-second{background:var(--second)}.d-out{background:transparent;border:2px solid var(--out)}.d-store{background:var(--store)}.d-box{background:var(--box);border-radius:2px;box-shadow:0 0 0 1.5px #fff}.d-groc{background:#4FA3FF}.d-big{background:#C7CCD4;border-radius:2px}.d-ctr{background:#B784F5;transform:rotate(45deg);border-radius:1px}
 #list{flex:1;overflow:auto;padding-bottom:20px}
 .mk h2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:16px 20px 6px}
 .mk .none{margin:0 20px 6px;color:var(--mid);font-size:12.5px}
@@ -59,6 +59,8 @@ button.chip:focus-visible,.item:focus-visible{outline:2px solid var(--gold);outl
   #sidebar{width:100%}
   #list{overflow:visible}
 }
+.tour-lbl{text-shadow:-1px -1px 0 #0B1A33,1px -1px 0 #0B1A33,-1px 1px 0 #0B1A33,1px 1px 0 #0B1A33,0 0 4px #0B1A33;white-space:nowrap}
+.dot.d-star{display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#0B1A33;line-height:1}
 </style>
 </head>
 <body>
@@ -497,7 +499,7 @@ function buildList(){
     const list=SITES.map((s,i)=>[s,i]).filter(([s])=>s.t===t);
     h+='<section class="mk"><h2><span class="dot" style="background:'+COL[t]+';margin-right:6px"></span>'+TIER[t]+' ('+list.length+')</h2>';
     list.forEach(([s,i])=>{
-      h+='<div class="item'+(t==='out'?' out':'')+'" id="it'+i+'" data-t="'+t+'" tabindex="0" role="button"><span class="dot'+(s.tour?' d-star':'')+'" style="background:'+COL[t]+'"></span><span class="nm">'+esc(s.n)+'</span><span class="ds">'+s.home.toFixed(1)+' mi</span><span class="meta">'+esc(s.size||s.a)+(s.why?' · '+esc(s.why):'')+'</span></div>';
+      h+='<div class="item'+(t==='out'?' out':'')+'" id="it'+i+'" data-t="'+t+'" tabindex="0" role="button"><span class="dot'+(s.tour?' d-star':'')+'" style="background:'+COL[t]+'">'+(s.tour||'')+'</span><span class="nm">'+esc(s.n)+'</span><span class="ds">'+s.home.toFixed(1)+' mi</span><span class="meta">'+esc(s.size||s.a)+(s.why?' · '+esc(s.why):'')+'</span></div>';
     });
     h+='</section>';
   });
@@ -514,7 +516,7 @@ window.initMap=function(){
   AWARDED.forEach(([n,c])=>groups.terr.push(new google.maps.Marker({map,position:ll(c),title:n+' (awarded territory)',zIndex:2,label:{text:n,color:'#F5D27A',fontSize:'12px',fontWeight:'700'},icon:{path:google.maps.SymbolPath.CIRCLE,scale:11,fillOpacity:0,strokeColor:'#C9A249',strokeWeight:3,labelOrigin:new google.maps.Point(0,-2.6)}})));
   COMP.forEach(c=>{const m=new google.maps.Marker({map,position:{lat:c[2],lng:c[3]},title:c[0],zIndex:4,icon:{path:google.maps.SymbolPath.CIRCLE,scale:4.5,fillColor:'#EF4444',fillOpacity:1,strokeColor:'#fff',strokeWeight:1}});
     m.addListener('click',()=>{iw.setContent('<div class="iw"><div class="tier" style="color:#B91C1C">Existing ice cream / dessert</div><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p></div>');iw.open({map,anchor:m});});groups.comp.push(m);});
-  SITES.forEach((s,i)=>{const out=s.t==='out';const m=new google.maps.Marker({map,position:ll(s.c),title:s.tour?s.n+' (12/2 tour stop '+s.tour+')':s.n,zIndex:s.tour?12:out?6:10,icon:s.tour?{path:'M 0,-1 0.588,0.809 -0.951,-0.309 0.951,-0.309 -0.588,0.809 z',scale:13,fillColor:COL[s.t],fillOpacity:1,strokeColor:'#0B1A33',strokeWeight:1.5}:{path:google.maps.SymbolPath.CIRCLE,scale:out?7:9,fillColor:COL[s.t],fillOpacity:out?.6:1,strokeColor:out?'#9AA3AE':'#0B1A33',strokeWeight:2}});m.addListener('click',()=>select(i,false));s.marker=m;groups[s.t].push(m);});
+  SITES.forEach((s,i)=>{const out=s.t==='out';const m=new google.maps.Marker({map,position:ll(s.c),title:s.tour?s.n+' (12/2 tour stop '+s.tour+')':s.n,zIndex:s.tour?12:out?6:10,label:s.tour?{text:String(s.tour),color:'#0B1A33',fontSize:'13px',fontWeight:'800'}:null,icon:s.tour?{path:'M 0,-1 0.588,0.809 -0.951,-0.309 0.951,-0.309 -0.588,0.809 z',scale:19,fillColor:COL[s.t],fillOpacity:1,strokeColor:'#0B1A33',strokeWeight:1.5,labelOrigin:new google.maps.Point(0,0.1)}:{path:google.maps.SymbolPath.CIRCLE,scale:out?7:9,fillColor:COL[s.t],fillOpacity:out?.6:1,strokeColor:out?'#9AA3AE':'#0B1A33',strokeWeight:2}});m.addListener('click',()=>select(i,false));s.marker=m;groups[s.t].push(m);if(s.tour){const nm=new google.maps.Marker({map,position:ll(s.c),clickable:false,zIndex:11,icon:{path:'M 0,0',labelOrigin:new google.maps.Point(26+s.n.length*3.4,0)},label:{text:s.n,className:'tour-lbl',color:'#fff',fontSize:'12px',fontWeight:'700'}});s.nameMarker=nm;groups[s.t].push(nm);}});
   buildList();setVis('out',false);
   document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>toggle(b.dataset.k)));
   document.querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',()=>fit(b.dataset.z)));
